@@ -4,12 +4,13 @@ import React, { useState } from 'react';
 import useSWR from 'swr';
 import { scansApi } from '@/lib/api';
 import NewScan from '@/components/NewScan';
+import ManualTerminal from '@/components/ManualTerminal';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   LayoutDashboard, Search, Globe, ShieldAlert, 
   Activity, Trash2, ChevronRight, Zap, Database, 
-  AlertTriangle, CheckCircle2, ShieldCheck, TrendingUp
+  AlertTriangle, CheckCircle2, ShieldCheck, TrendingUp, TerminalSquare
 } from 'lucide-react';
 
 const fetcher = (url: string) => scansApi.list().then(res => res.data);
@@ -60,6 +61,7 @@ export default function Dashboard() {
     { id: 'nmap', label: 'Infra Scan', icon: <Globe size={18} /> },
     { id: 'vuln', label: 'Nuclei Engine', icon: <ShieldAlert size={18} /> },
     { id: 'osint', label: 'OSINT Data', icon: <Database size={18} /> },
+    { id: 'terminal', label: 'Terminal Manual', icon: <TerminalSquare size={18} /> },
   ];
 
   return (
@@ -262,6 +264,15 @@ export default function Dashboard() {
                   </div>
                 </div>
               </div>
+            </motion.div>
+          ) : activeTab === 'terminal' ? (
+            <motion.div 
+              key="terminal"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="max-w-4xl"
+            >
+              <ManualTerminal />
             </motion.div>
           ) : (
             <motion.div 

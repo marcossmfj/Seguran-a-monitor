@@ -25,3 +25,7 @@ export const scansApi = {
   alerts: () => api.get('/scans/alerts'),
   downloadReport: (id: number) => `${API_URL}/scans/${id}/report`,
 };
+
+export const toolsApi = {
+  run: (tool: string, target: string) => api.post('/tools/run', { tool, target }),
+};

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { scansApi } from '@/lib/api';
 import { 
   Target, ShieldAlert, Loader2, CheckCircle2,

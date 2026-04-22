@@ -90,5 +90,20 @@ def get_scan(scan_id: int, db: Session = Depends(get_db)):
 def download_report(scan_id: int, db: Session = Depends(get_db)):
     scan = db.query(Scan).filter(Scan.id == scan_id).first()
     findings = db.query(Finding).filter(Finding.scan_id == scan_id).all()
-    pdf_content = report_generator.generate_pdf(scan, findings)
-    return Response(content=pdf_content, media_type="application/pdf", headers={"Content-Disposition": f"attachment; filename=Report_{scan.target}.pdf"})
+    report_content = report_generator.generate_pdf(scan, findings)
+    
+    # Detectar se é o fallback de texto (começa com '=' ou não é PDF válido)
+    is_text = report_content.startswith(b"\n====") or report_content.startswith(b"====")
+    
+    if is_text:
+        return Response(
+            content=report_content, 
+            media_type="text/plain", 
+            headers={"Content-Disposition": f"attachment; filename=Report_{scan.target}.txt"}
+        )
+    
+    return Response(
+        content=report_content, 
+        media_type="application/pdf", 
+        headers={"Content-Disposition": f"attachment; filename=Report_{scan.target}.pdf"}
+    )

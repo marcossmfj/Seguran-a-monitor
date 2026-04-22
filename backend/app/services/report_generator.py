@@ -10,12 +10,9 @@ from app.models.models import Scan, Finding
 
 class ReportGenerator:
     def generate_pdf(self, scan: Scan, findings: List[Finding]) -> bytes:
-        if not HAS_WEASYPRINT:
-            return b"Erro: WeasyPrint nao esta instalado corretamente no sistema (Faltam dependencias GTK+)."
-
         stats = {"critical": 0, "high": 0, "medium": 0, "low": 0, "info": 0}
         for f in findings:
-            severity = f.severity.lower()
+            severity = (f.severity or "info").lower()
             if severity in stats: stats[severity] += 1
             else: stats["info"] += 1
 
@@ -25,7 +22,7 @@ class ReportGenerator:
             <div class="finding-card">
                 <div class="finding-header">
                     <span class="finding-title">{f.title}</span>
-                    <span class="finding-severity {f.severity.lower()}">{f.severity}</span>
+                    <span class="finding-severity {(f.severity or 'info').lower()}">{f.severity}</span>
                 </div>
                 <div class="finding-body">
                     <p><strong>Impacto:</strong> {f.description}</p>
@@ -43,7 +40,7 @@ class ReportGenerator:
         <head>
             <style>
                 @page {{ margin: 1cm; background-color: #02040a; }}
-                body {{ font-family: 'Courier New', monospace; color: #f8fafc; background-color: #02040a; line-height: 1.4; }}
+                body {{ font-family: 'Helvetica', 'Arial', sans-serif; color: #f8fafc; background-color: #02040a; line-height: 1.4; }}
                 .container {{ padding: 20px; border: 1px solid #1e293b; }}
                 .header {{ border-bottom: 2px solid #2563eb; padding-bottom: 20px; margin-bottom: 40px; text-align: center; }}
                 .logo {{ color: #2563eb; font-size: 28px; font-weight: bold; letter-spacing: -2px; }}
@@ -53,17 +50,18 @@ class ReportGenerator:
                 .section {{ margin-top: 50px; border-left: 4px solid #2563eb; padding-left: 20px; }}
                 .section-title {{ font-size: 20px; font-weight: bold; text-transform: uppercase; color: #2563eb; margin-bottom: 20px; }}
                 
-                .summary-stats {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 30px 0; }}
-                .stat-box {{ padding: 15px; text-align: center; border-radius: 4px; font-weight: bold; }}
+                .summary-stats {{ display: block; margin: 30px 0; }}
+                .stat-box {{ display: inline-block; width: 20%; padding: 15px; text-align: center; border-radius: 4px; font-weight: bold; margin-right: 5px; }}
                 .critical {{ background: #7e22ce; color: white; }}
                 .high {{ background: #dc2626; color: white; }}
                 .medium {{ background: #ca8a04; color: white; }}
                 .low {{ background: #16a34a; color: white; }}
+                .info {{ background: #334155; color: white; }}
                 
-                .finding-card {{ border: 1px solid #1e293b; margin-bottom: 30px; background: #0a0d14; }}
-                .finding-header {{ display: flex; justify-content: space-between; background: #1e293b; padding: 10px 20px; }}
+                .finding-card {{ border: 1px solid #1e293b; margin-bottom: 30px; background: #0a0d14; page-break-inside: avoid; }}
+                .finding-header {{ background: #1e293b; padding: 10px 20px; }}
                 .finding-title {{ font-weight: bold; font-size: 16px; color: #fff; }}
-                .finding-severity {{ font-size: 11px; padding: 2px 10px; border-radius: 20px; text-transform: uppercase; }}
+                .finding-severity {{ float: right; font-size: 11px; padding: 2px 10px; border-radius: 20px; text-transform: uppercase; }}
                 
                 .finding-body {{ padding: 20px; }}
                 .poc-box {{ margin-top: 20px; background: #02040a; border: 1px dashed #2563eb; }}
@@ -105,6 +103,9 @@ class ReportGenerator:
         </body>
         </html>
         """
+        if not HAS_WEASYPRINT:
+            return "ERRO CRITICO: WeasyPrint (GTK+) nao instalado no Windows. O PDF precisa do GTK runtime.".encode('utf-8')
+            
         return HTML(string=html_content).write_pdf()
 
 report_generator = ReportGenerator()

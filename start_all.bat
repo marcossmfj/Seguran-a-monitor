@@ -3,8 +3,13 @@ echo ========================================================
 echo SURFACEGUARD AI v2.0 - STARTING OFFENSIVE GRID
 echo ========================================================
 echo.
-echo [1/4] Iniciando Backend API (FastAPI)...
+set DATABASE_URL=postgresql://postgres:postgres@localhost:5432/surfaceguard
+
+echo [0/4] Inicializando Banco de Dados...
 cd backend
+venv\Scripts\python init_db.py
+
+echo [1/4] Iniciando Backend API (FastAPI)...
 start cmd /k "venv\Scripts\activate && uvicorn app.main:app --reload --port 8000"
 
 echo [2/4] Iniciando Celery Worker (Attack Engines)...
