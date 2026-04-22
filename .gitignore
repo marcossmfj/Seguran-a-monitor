@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Project
+backend/venv/
+backend/__pycache__/
+backend/surfaceguard.db
+backend/.env
+
+frontend/.next/
+frontend/node_modules/
+frontend/.env
+frontend/.env.local
+
+# Tools/Cache
+.pytest_cache/
+.mypy_cache/
+seed_db.py
+relatorio_auditoria_*.txt
+*.pyd
+*.pyc

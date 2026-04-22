@@ -1,0 +1,377 @@
+# 🚀 **DOCUMENTO OFICIAL DE SOLICITAÇÃO DE DESENVOLVIMENTO**
+
+## SaaS de Segurança Ofensiva com IA
+
+### Nome do Projeto: **SurfaceGuard AI**
+
+---
+
+## 🎯 **OBJETIVO DO PROJETO**
+
+Desenvolver uma plataforma SaaS completa de **análise de exposição digital e vulnerabilidades públicas**, utilizando:
+
+* OSINT (Open Source Intelligence)
+* Google Dorking automatizado
+* Scanner de vulnerabilidades
+* Detecção de API Keys vazadas
+* Inteligência Artificial para análise e otimização
+
+O sistema deve ser **totalmente automatizado, escalável e acessível para usuários não técnicos**, com foco em empresas que desejam identificar riscos antes que sejam explorados.
+
+---
+
+## 🧠 **VISÃO GERAL DO PRODUTO**
+
+O SurfaceGuard AI será uma plataforma que:
+
+1. Recebe um domínio, empresa, email ou palavra-chave
+2. Executa múltiplas análises automatizadas
+3. Detecta exposições públicas e vulnerabilidades
+4. Classifica riscos com IA
+5. Gera relatórios profissionais acionáveis
+
+---
+
+## 🧩 **MÓDULOS PRINCIPAIS DO SISTEMA**
+
+---
+
+### 🔍 **1. Dork Builder Inteligente (CORE ENGINE)**
+
+#### 📌 Função:
+
+Gerar automaticamente consultas avançadas (Google Dorks) a partir de uma entrada simples.
+
+#### ⚙️ Requisitos:
+
+* Detectar automaticamente tipo de input:
+
+  * Domínio
+  * Nome de empresa
+  * Email
+* Gerar 20–50 dorks por execução
+* Organizar por categorias:
+
+  * Credenciais
+  * Admin Panels
+  * Arquivos sensíveis
+  * Infraestrutura
+  * IoT
+  * OSINT
+
+#### 🧠 Lógica esperada:
+
+* Uso de templates dinâmicos com placeholders
+* Expansão semântica (pt + en)
+* Combinação inteligente de operadores:
+
+  * site:
+  * inurl:
+  * intitle:
+  * filetype:
+  * ext:
+
+---
+
+### 🧠 **2. Motor de Templates Inteligentes**
+
+#### 📌 Função:
+
+Gerenciar e aplicar templates de dorks por contexto.
+
+#### ⚙️ Requisitos:
+
+* Templates por setor:
+
+  * Governo
+  * Saúde
+  * Financeiro
+  * E-commerce
+* Templates customizáveis pelo usuário
+* Sistema de versionamento
+
+---
+
+### 🤖 **3. Auto Dork Generator com IA**
+
+#### 📌 Função:
+
+Gerar novas combinações de dorks automaticamente usando IA.
+
+#### ⚙️ Requisitos:
+
+* Combinação probabilística
+* Aprendizado baseado em resultados anteriores
+* Ranking de eficiência dos dorks
+
+---
+
+### 🕵️ **4. Módulo OSINT Expandido**
+
+#### 📌 Função:
+
+Buscar dados fora do Google.
+
+#### 🔎 Fontes:
+
+* GitHub (repositórios públicos)
+* Pastebin
+* Fóruns
+* LinkedIn (estrutura organizacional)
+* Domínios relacionados
+
+---
+
+### 🛡️ **5. Scanner de Vulnerabilidades**
+
+#### 📌 Integrações:
+
+* Nmap → portas
+* Nuclei → CVEs
+* Subfinder / Amass → subdomínios
+* WhatWeb → fingerprint
+* SSL Scan
+
+#### ⚙️ Requisitos:
+
+* Execução assíncrona
+* Fila de processamento
+* Controle de recursos
+
+---
+
+### 🔐 **6. Key Exposure Scanner (CRÍTICO)**
+
+#### 📌 Função:
+
+Detectar API Keys e tokens vazados publicamente.
+
+#### 🧠 Requisitos:
+
+* Biblioteca interna de serviços:
+
+  * IA (Gemini, OpenAI, Groq)
+  * Cloud (AWS, GCP, Azure)
+  * Pagamentos (Stripe, PayPal)
+  * Comunicação (Twilio, SendGrid)
+* Sistema de regex por tipo de chave
+* Classificação de risco
+
+#### ⚙️ Pipeline:
+
+* Geração de dorks
+* Coleta de dados
+* Aplicação de regex
+* Identificação
+* Classificação
+
+---
+
+### 📊 **7. Sistema de Relatórios**
+
+#### 📌 Requisitos:
+
+* Geração de PDF automática
+* Classificação:
+
+  * Critical / High / Medium / Low
+* Recomendações técnicas
+* Versão simplificada (não técnica)
+
+---
+
+### 📡 **8. Monitoramento Contínuo**
+
+#### 📌 Função:
+
+Executar scans recorrentes e alertar mudanças.
+
+---
+
+### 🧑‍💼 **9. Dashboard e UX**
+
+#### 📌 Requisitos:
+
+* Interface simples e intuitiva
+* Visualização de riscos
+* Histórico de análises
+* Multi-tenant (vários clientes)
+
+---
+
+## 🧠 **CAMADA DE INTELIGÊNCIA ARTIFICIAL**
+
+---
+
+### 🤖 AI Risk Scoring
+
+* Avalia severidade com base em:
+
+  * Tipo de exposição
+  * Facilidade de exploração
+  * Impacto
+
+---
+
+### 🧠 AI Dork Optimization
+
+* Aprende quais dorks retornam melhores resultados
+* Ajusta automaticamente futuras buscas
+
+---
+
+### 🔎 AI Leak Detection
+
+* Identifica padrões novos de vazamento
+* Detecta contexto (exemplo vs real)
+
+---
+
+## 🏗️ **ARQUITETURA TÉCNICA**
+
+---
+
+### Backend:
+
+* Python (FastAPI)
+
+### Workers:
+
+* Celery + Redis
+
+### Frontend:
+
+* Next.js + Tailwind
+
+### Banco:
+
+* PostgreSQL
+
+### Armazenamento:
+
+* S3 (relatórios)
+
+### Infraestrutura:
+
+* Docker + VPS dedicada
+
+---
+
+## ⚙️ **REGRAS DE EXECUÇÃO**
+
+---
+
+### 🔄 Processamento Assíncrono
+
+* Todos os scans devem rodar em background
+
+---
+
+### 🚦 Rate Limiting
+
+* Evitar bloqueios de serviços externos
+
+---
+
+### 📜 Logs
+
+* Registrar todas as ações do sistema
+
+---
+
+## ⚖️ **COMPLIANCE E SEGURANÇA LEGAL**
+
+---
+
+### ✔️ Obrigatório:
+
+* Verificação de domínio via DNS (TXT)
+* Termos de uso claros
+* LGPD compliance
+* Auditoria de uso
+
+---
+
+### ❌ Proibido:
+
+* Uso para alvos sem autorização
+* Execução de ataques ativos
+
+---
+
+## 💰 **MODELO DE NEGÓCIO**
+
+---
+
+| Plano      | Features        |
+| ---------- | --------------- |
+| Free       | scans limitados |
+| Pro        | uso completo    |
+| Agency     | multi-clientes  |
+| Enterprise | API + SLA       |
+
+---
+
+## 🚀 **MVP (FASE 1)**
+
+---
+
+### Prioridade:
+
+1. Dork Builder
+2. Execução de buscas
+3. Key Exposure Scanner
+4. Dashboard básico
+5. Relatório simples
+
+---
+
+## 🔥 **DIFERENCIAL COMPETITIVO**
+
+---
+
+* Automação total (1-click scan)
+* Foco em exposição real (não só CVE)
+* Detecção de prejuízo financeiro (API keys)
+* IA integrada em todo o fluxo
+
+---
+
+## 🧠 **INSTRUÇÃO PARA IA DE CÓDIGO (MUITO IMPORTANTE)**
+
+---
+
+### Você (IA desenvolvedora) deve:
+
+1. Criar código modular e escalável
+2. Priorizar segurança e performance
+3. Utilizar boas práticas:
+
+   * Clean Code
+   * SOLID
+   * Separação de responsabilidades
+4. Criar APIs REST bem definidas
+5. Documentar endpoints
+6. Preparar sistema para produção desde o início
+
+---
+
+## 🚀 **OBJETIVO FINAL**
+
+Criar uma plataforma que se torne:
+
+👉 **Referência em detecção de exposição digital automatizada**
+
+---
+
+## 📌 **PRÓXIMO PASSO**
+
+Este documento deve ser usado como base para:
+
+* Geração automática de código via IA
+* Criação do MVP
+* Evolução para produto comercial escalável
+
+---
+
+**FIM DO DOCUMENTO**
